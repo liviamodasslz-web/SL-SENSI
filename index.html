@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SL SENSI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#080808;color:white}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#170000,#080808);border-bottom:2px solid red}
+header h1{color:red;font-size:40px;margin:0;text-shadow:0 0 15px red}
+header p{color:#aaa}
+.container{max-width:850px;margin:auto;padding:20px}
+.card{background:#151515;border:1px solid #303030;border-radius:12px;padding:20px;margin-bottom:20px}
+h2{color:#ff3030}
+select,button{width:100%;padding:13px;margin-top:10px;border-radius:8px;border:none;font-size:16px}
+select{background:#222;color:white}
+button{background:#e00000;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#ff3030}
+.sensi{display:flex;justify-content:space-between;padding:13px;background:#222;margin:8px 0;border-radius:8px}
+.sensi strong{color:#ff3636}
+#chat{height:220px;overflow:auto;background:#090909;padding:12px;border-radius:8px;margin-bottom:10px}
+.msg{margin:10px 0}
+.bot{color:#ff4545}
+.stars{font-size:38px;cursor:pointer;color:#555;text-align:center}
+.stars span:hover,.stars span.active{color:gold}
+#ratingText{text-align:center;color:#aaa}
+footer{text-align:center;padding:25px;color:#666}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SL SENSI</h1>
+<p>Gere sua sensibilidade e melhore sua experiência!</p>
+</header>
+
+<div class="container">
+
+<section class="card">
+<h2>🎮 Gerador de Sensibilidade</h2>
+<label>Escolha seu dispositivo:</label>
+<select id="device">
+<option value="basic">Celular básico</option>
+<option value="mid">Celular intermediário</option>
+<option value="power">Celular potente</option>
+<option value="tablet">Tablet</option>
+<option value="random">Aleatório</option>
+</select>
+<button onclick="generate()">GERAR SENSI</button>
+<div id="results" style="margin-top:15px"></div>
+</section>
+
+<section class="card">
+<h2>🤖 SL BOT</h2>
+<div id="chat">
+<div class="msg bot">SL BOT: Olá! Pergunte sobre o site ou sobre a sensibilidade.</div>
+</div>
+<input id="question" placeholder="Digite sua pergunta..." style="width:100%;padding:12px;background:#222;color:white;border:0;border-radius:8px">
+<button onclick="ask()">ENVIAR</button>
+</section>
+
+<section class="card">
+<h2>⭐ Avalie o SL SENSI</h2>
+<p style="text-align:center">Escolha de 1 a 5 estrelas:</p>
+<div class="stars" id="stars">
+<span onclick="rate(1)">★</span>
+<span onclick="rate(2)">★</span>
+<span onclick="rate(3)">★</span>
+<span onclick="rate(4)">★</span>
+<span onclick="rate(5)">★</span>
+</div>
+<p id="ratingText">Sua avaliação fica salva neste navegador.</p>
+</section>
+
+<section class="card">
+<h2>❓ Perguntas frequentes</h2>
+<p><strong>O que é o SL SENSI?</strong><br>Um gerador de configurações de sensibilidade.</p>
+<p><strong>As sensibilidades são garantidas?</strong><br>Não. São sugestões aleatórias que você pode testar e ajustar.</p>
+<p><strong>O site é gratuito?</strong><br>Sim, o gerador pode ser utilizado gratuitamente.</p>
+<p><strong>Preciso baixar algo?</strong><br>Não. O site funciona no navegador.</p>
+</section>
+
+</div>
+
+<footer>SL SENSI • 2026</footer>
+
+<script>
+function generate(){
+let device=document.getElementById("device").value;
+let ranges={
+basic:[75,110],
+mid:[80,110],
+power:[85,110],
+tablet:[65,105],
+random:[60,110]
+};
+let range=ranges[device];
+function randomValue(){
+return Math.floor(Math.random()*(range[1]-range[0]+1))+range[0];
+}
+let values=[
+["Geral",randomValue()],
+["Ponto vermelho",randomValue()],
+["Mira 4x",randomValue()],
+["Mira 2x",randomValue()],
+["Vertical",randomValue()]
+];
+let html="";
+values.forEach(item=>{
+html+=`<div class="sensi"><span>${item[0]}</span><strong>${item[1]}</strong></div>`;
+});
+document.getElementById("results").innerHTML=html;
+}
+
+function ask(){
+let input=document.getElementById("question");
+let text=input.value.trim().toLowerCase();
+if(!text)return;
+let chat=document.getElementById("chat");
+chat.innerHTML+=`<div class="msg">Você: ${escapeHTML(input.value)}</div>`;
+let answer="Não entendi. Pergunte sobre sensi, gerador, avaliação ou site.";
+if(text.includes("sensi")||text.includes("sensibilidade"))answer="O gerador cria cinco valores de 1 a 110. Teste e ajuste no jogo.";
+else if(text.includes("gerar")||text.includes("gerador"))answer="Clique no botão GERAR SENSI para criar uma nova configuração.";
+else if(text.includes("estrela")||text.includes("avali"))answer="Você pode avaliar o site clicando nas estrelas de 1 a 5.";
+else if(text.includes("dono")||text.includes("criador"))answer="Este site é o SL SENSI.";
+else if(text.includes("oi")||text.includes("ola")||text.includes("olá"))answer="Olá! Seja bem-vindo ao SL SENSI!";
+else if(text.includes("gratuito")||text.includes("gratis"))answer="O gerador é gratuito!";
+chat.innerHTML+=`<div class="msg bot">SL BOT: ${answer}</div>`;
+chat.scrollTop=chat.scrollHeight;
+input.value="";
+}
+
+function escapeHTML(str){
+return str.replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
+}
+
+function rate(value){
+localStorage.setItem("sl_rating",value);
+updateStars(value);
+document.getElementById("ratingText").innerText="Você avaliou o SL SENSI com "+value+" estrela(s)!";
+}
+
+function updateStars(value){
+document.querySelectorAll("#stars span").forEach((star,index)=>{
+star.classList.toggle("active",index<value);
+});
+}
+
+let saved=localStorage.getItem("sl_rating");
+if(saved){
+updateStars(Number(saved));
+document.getElementById("ratingText").innerText="Sua avaliação salva: "+saved+" estrela(s).";
+}
+</script>
+</body>
+</html>
