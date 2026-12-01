@@ -18,15 +18,25 @@ select,button{width:100%;padding:13px;margin-top:10px;border-radius:8px;border:n
 select{background:#222;color:white}
 button{background:#e00000;color:white;font-weight:bold;cursor:pointer}
 button:hover{background:#ff3030}
+input{font-size:16px}
 .sensi{display:flex;justify-content:space-between;padding:13px;background:#222;margin:8px 0;border-radius:8px}
 .sensi strong{color:#ff3636}
 #chat{height:220px;overflow:auto;background:#090909;padding:12px;border-radius:8px;margin-bottom:10px}
-.msg{margin:10px 0}
+.msg{margin:10px 0;overflow-wrap:anywhere}
 .bot{color:#ff4545}
 .stars{font-size:38px;cursor:pointer;color:#555;text-align:center}
 .stars span:hover,.stars span.active{color:gold}
 #ratingText{text-align:center;color:#aaa}
 footer{text-align:center;padding:25px;color:#666}
+
+/* TUD FULL */
+#tudPanel{display:none;border:1px solid #ff2020;background:linear-gradient(145deg,#170000,#090909);box-shadow:0 0 20px #700000;border-radius:15px;padding:20px;margin-bottom:20px}
+#tudPanel h2{text-align:center;font-size:30px;text-shadow:0 0 12px red}
+.tud-tag{text-align:center;color:#ff4545;font-size:11px;letter-spacing:4px}
+.tud-option{display:flex;align-items:center;justify-content:space-between;background:#1c1c1c;padding:15px;border-radius:9px;margin:10px 0}
+.tud-option input{width:20px;height:20px;accent-color:red}
+.tud-status{text-align:center;color:#aaa;font-size:12px}
+.close-btn{background:#333}
 </style>
 </head>
 <body>
@@ -50,6 +60,36 @@ footer{text-align:center;padding:25px;color:#666}
 </select>
 <button onclick="generate()">GERAR SENSI</button>
 <div id="results" style="margin-top:15px"></div>
+</section>
+
+<!-- PAINEL SECRETO -->
+<section id="tudPanel">
+<div class="tud-tag">SL SENSI • SECRET ACCESS</div>
+<h2>🔥 TUD FULL</h2>
+<p style="text-align:center;color:#aaa">Painel de configurações personalizadas</p>
+
+<div class="tud-option">
+<span>Interface personalizada</span>
+<input type="checkbox" checked>
+</div>
+
+<div class="tud-option">
+<span>Animações do painel</span>
+<input type="checkbox" checked>
+</div>
+
+<div class="tud-option">
+<span>Modo escuro</span>
+<input type="checkbox" checked>
+</div>
+
+<div class="tud-option">
+<span>Exibir informações extras</span>
+<input type="checkbox">
+</div>
+
+<p class="tud-status">PAINEL DEMONSTRATIVO • CONFIGURAÇÕES VISUAIS</p>
+<button class="close-btn" onclick="closeTud()">FECHAR PAINEL</button>
 </section>
 
 <section class="card">
@@ -116,20 +156,39 @@ document.getElementById("results").innerHTML=html;
 
 function ask(){
 let input=document.getElementById("question");
-let text=input.value.trim().toLowerCase();
+let original=input.value.trim();
+let text=original.toLowerCase();
 if(!text)return;
+
 let chat=document.getElementById("chat");
-chat.innerHTML+=`<div class="msg">Você: ${escapeHTML(input.value)}</div>`;
+chat.innerHTML+=`<div class="msg">Você: ${escapeHTML(original)}</div>`;
+
 let answer="Não entendi. Pergunte sobre sensi, gerador, avaliação ou site.";
-if(text.includes("sensi")||text.includes("sensibilidade"))answer="O gerador cria cinco valores de 1 a 110. Teste e ajuste no jogo.";
-else if(text.includes("gerar")||text.includes("gerador"))answer="Clique no botão GERAR SENSI para criar uma nova configuração.";
-else if(text.includes("estrela")||text.includes("avali"))answer="Você pode avaliar o site clicando nas estrelas de 1 a 5.";
-else if(text.includes("dono")||text.includes("criador"))answer="Este site é o SL SENSI.";
-else if(text.includes("oi")||text.includes("ola")||text.includes("olá"))answer="Olá! Seja bem-vindo ao SL SENSI!";
-else if(text.includes("gratuito")||text.includes("gratis"))answer="O gerador é gratuito!";
+
+if(text==="slsensifull"){
+document.getElementById("tudPanel").style.display="block";
+answer="🔥 Acesso reconhecido! O TUD FULL foi desbloqueado.";
+}
+else if(text.includes("sensi")||text.includes("sensibilidade"))
+answer="O gerador cria cinco valores para você testar e ajustar.";
+else if(text.includes("gerar")||text.includes("gerador"))
+answer="Clique no botão GERAR SENSI para criar uma configuração.";
+else if(text.includes("estrela")||text.includes("avali"))
+answer="Você pode avaliar o site clicando nas estrelas de 1 a 5.";
+else if(text.includes("dono")||text.includes("criador"))
+answer="Este site é o SL SENSI.";
+else if(text.includes("oi")||text.includes("ola")||text.includes("olá"))
+answer="Olá! Seja bem-vindo ao SL SENSI!";
+else if(text.includes("gratuito")||text.includes("gratis"))
+answer="O gerador é gratuito!";
+
 chat.innerHTML+=`<div class="msg bot">SL BOT: ${answer}</div>`;
 chat.scrollTop=chat.scrollHeight;
 input.value="";
+}
+
+function closeTud(){
+document.getElementById("tudPanel").style.display="none";
 }
 
 function escapeHTML(str){
