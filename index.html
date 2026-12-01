@@ -7,126 +7,43 @@
 <title>SL SENSI</title>
 <style>
 :root{
---bg:#080808;
---card:#151515;
---text:#fff;
---muted:#aaa;
---input:#222;
---border:#303030;
---red:#e00000;
+--bg:#080808;--card:#151515;--text:#fff;
+--muted:#aaa;--input:#222;--border:#303030;
 }
 body.light{
---bg:#f2f2f2;
---card:#fff;
---text:#151515;
---muted:#666;
---input:#e9e9e9;
---border:#ddd;
---red:#c90000;
+--bg:#f2f2f2;--card:#fff;--text:#151515;
+--muted:#666;--input:#e9e9e9;--border:#ddd;
 }
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:var(--bg);
-color:var(--text);
-transition:.25s;
-}
-header{
-text-align:center;
-padding:35px 15px;
-background:linear-gradient(135deg,#260000,var(--bg));
-border-bottom:2px solid red;
-}
-header h1{
-color:red;
-font-size:40px;
-margin:0;
-text-shadow:0 0 15px red;
-}
+body{margin:0;font-family:Arial;background:var(--bg);color:var(--text);transition:.25s}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#260000,var(--bg));border-bottom:2px solid red}
+header h1{color:red;font-size:40px;margin:0;text-shadow:0 0 15px red}
 header p{color:var(--muted)}
 .container{max-width:850px;margin:auto;padding:20px}
-.card{
-background:var(--card);
-border:1px solid var(--border);
-border-radius:12px;
-padding:20px;
-margin-bottom:20px;
-}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px}
 h2{color:#ff3030}
-select,input,button{
-width:100%;
-padding:13px;
-margin-top:10px;
-border-radius:8px;
-font-size:16px;
-}
-select,input{
-background:var(--input);
-color:var(--text);
-border:1px solid var(--border);
-}
-button{
-background:var(--red);
-color:white;
-border:0;
-font-weight:bold;
-cursor:pointer;
-}
-button:hover{filter:brightness(1.2)}
-.sensi{
-display:flex;
-justify-content:space-between;
-padding:13px;
-background:var(--input);
-margin:8px 0;
-border-radius:8px;
-}
+select,input,button{width:100%;padding:13px;margin-top:10px;border-radius:8px;font-size:16px}
+select,input{background:var(--input);color:var(--text);border:1px solid var(--border)}
+button{background:#e00000;color:white;border:0;font-weight:bold;cursor:pointer}
+button:hover{background:#ff3030}
+.sensi{display:flex;justify-content:space-between;padding:13px;background:var(--input);margin:8px 0;border-radius:8px}
 .sensi strong{color:#ff3636}
-#chat{
-height:220px;
-overflow:auto;
-background:var(--bg);
-padding:12px;
-border-radius:8px;
-margin-bottom:10px;
-}
+#chat{height:220px;overflow:auto;background:var(--bg);padding:12px;border-radius:8px;margin-bottom:10px}
 .msg{margin:10px 0;overflow-wrap:anywhere}
 .bot{color:#ff4545}
-.stars{
-font-size:38px;
-cursor:pointer;
-color:#555;
-text-align:center;
-}
+.stars{font-size:38px;cursor:pointer;color:#555;text-align:center}
 .stars span.active,.stars span:hover{color:gold}
 #ratingText{text-align:center;color:var(--muted)}
 footer{text-align:center;padding:25px;color:var(--muted)}
-#tudPanel{
-display:none;
-border:1px solid red;
-background:var(--card);
-box-shadow:0 0 18px #700000;
-border-radius:15px;
-padding:20px;
-margin-bottom:20px;
-}
+#tudPanel{display:none;border:1px solid red;background:var(--card);box-shadow:0 0 18px #700000;border-radius:15px;padding:20px;margin-bottom:20px}
 .tud-title{text-align:center;font-size:30px;color:red}
-.tud-option{
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:var(--input);
-padding:13px;
-border-radius:9px;
-margin:10px 0;
-}
-.tud-option input{
-width:20px;
-height:20px;
-accent-color:red;
-}
-.small{font-size:12px;color:var(--muted);text-align:center}
+.small{text-align:center;color:var(--muted);font-size:12px}
+.sensi-control{background:var(--input);padding:14px;border-radius:9px;margin:12px 0}
+.sensi-head{display:flex;justify-content:space-between;align-items:center}
+.sensi-head strong{color:#ff3636;font-size:20px}
+.sensi-control input[type=range]{padding:0;accent-color:red;cursor:pointer}
+.tud-option{display:flex;justify-content:space-between;align-items:center;background:var(--input);padding:13px;border-radius:9px;margin:10px 0}
+.tud-option input{width:20px;height:20px;accent-color:red}
 .close{background:#444}
 </style>
 </head>
@@ -156,19 +73,21 @@ accent-color:red;
 <section id="tudPanel">
 <p class="small">SL SENSI • SECRET ACCESS</p>
 <h2 class="tud-title">🔥 TUD FULL</h2>
-<p class="small">PAINEL DE CONFIGURAÇÕES PERSONALIZADAS</p>
+<p class="small">PAINEL DE SENSIBILIDADE PERSONALIZADA</p>
 
 <div class="tud-option">
 <span>Modo escuro</span>
 <input type="checkbox" id="darkMode" checked onchange="toggleTheme()">
 </div>
 
-<div class="tud-option">
-<span>Animações da interface</span>
-<input type="checkbox" checked>
-</div>
+<h3>🎯 SENSIBILIDADES</h3>
+<div id="sensiControls"></div>
 
-<h3>🎯 Perfis de sensibilidade</h3>
+<button onclick="randomTud()">GERAR CONFIGURAÇÃO</button>
+<button onclick="saveTud()">SALVAR CONFIGURAÇÃO</button>
+<p id="saveStatus" class="small"></p>
+
+<h3>🎮 PERFIL</h3>
 <select id="profile">
 <option value="balanced">Equilibrado</option>
 <option value="precision">Precisão</option>
@@ -176,11 +95,10 @@ accent-color:red;
 </select>
 
 <button onclick="applyProfile()">APLICAR PERFIL</button>
-<div id="profileResult" class="small"></div>
+<p id="profileResult" class="small"></p>
 
-<h3>🎮 Personalização de HUD</h3>
 <div class="tud-option">
-<span>Mostrar informações extras</span>
+<span>Exibir informações extras</span>
 <input type="checkbox" id="extraInfo" checked>
 </div>
 
@@ -189,10 +107,7 @@ accent-color:red;
 <input type="checkbox" id="customAim">
 </div>
 
-<p class="small">
-Configurações demonstrativas. Não alteram diretamente o jogo.
-</p>
-
+<p class="small">Configurações para testar e ajustar manualmente no jogo. Não alteram o jogo automaticamente.</p>
 <button class="close" onclick="closeTud()">FECHAR PAINEL</button>
 </section>
 
@@ -221,7 +136,7 @@ Configurações demonstrativas. Não alteram diretamente o jogo.
 <section class="card">
 <h2>❓ Perguntas frequentes</h2>
 <p><strong>O que é o SL SENSI?</strong><br>Um gerador de configurações de sensibilidade.</p>
-<p><strong>As sensibilidades são garantidas?</strong><br>Não. São sugestões que você pode testar e ajustar.</p>
+<p><strong>As sensibilidades são garantidas?</strong><br>Não. São sugestões para testar e ajustar.</p>
 <p><strong>O site é gratuito?</strong><br>Sim!</p>
 <p><strong>Preciso baixar algo?</strong><br>Não. Funciona no navegador.</p>
 </section>
@@ -229,32 +144,88 @@ Configurações demonstrativas. Não alteram diretamente o jogo.
 <section class="card">
 <h2>👥 Estatísticas</h2>
 <p>Total de visitantes: <strong>Aguardando conexão com contador online</strong></p>
-<p class="small">O contador real será conectado a um serviço compartilhado em uma atualização futura.</p>
+<p class="small">O contador real precisa de um serviço compartilhado.</p>
 </section>
-
 </div>
 
-<footer>SL SENSI • 2026 • V2.0</footer>
+<footer>SL SENSI • 2026 • V2.1</footer>
 
 <script>
+const names=[
+["Geral","geral"],
+["Ponto vermelho","red"],
+["Mira 2x","mira2"],
+["Mira 4x","mira4"],
+["Precisão","precisao"],
+["Resposta rápida","rapida"]
+];
+
+function createControls(){
+const saved=JSON.parse(localStorage.getItem("tud_values")||"{}");
+document.getElementById("sensiControls").innerHTML=names.map(([name,id])=>{
+const value=Number.isInteger(saved[id])?Math.min(110,Math.max(0,saved[id])):90;
+return `<div class="sensi-control">
+<div class="sensi-head">
+<span>${name}</span>
+<strong id="value_${id}">${value}</strong>
+</div>
+<input type="range" min="0" max="110" value="${value}"
+id="range_${id}" oninput="updateValue('${id}',this.value)">
+</div>`;
+}).join("");
+}
+
+function updateValue(id,value){
+value=Math.min(110,Math.max(0,Number(value)));
+document.getElementById("value_"+id).textContent=value;
+}
+
+function getValues(){
+let values={};
+names.forEach(([name,id])=>{
+values[id]=Number(document.getElementById("range_"+id).value);
+});
+return values;
+}
+
+function saveTud(){
+localStorage.setItem("tud_values",JSON.stringify(getValues()));
+document.getElementById("saveStatus").textContent="Configuração salva neste navegador!";
+}
+
+function randomTud(){
+names.forEach(([name,id])=>{
+const value=Math.floor(Math.random()*41)+70;
+document.getElementById("range_"+id).value=value;
+updateValue(id,value);
+});
+document.getElementById("saveStatus").textContent="Nova configuração gerada!";
+}
+
+function applyProfile(){
+const profile=document.getElementById("profile").value;
+const profiles={
+balanced:[90,85,80,75,85,90],
+precision:[80,75,70,65,100,75],
+fast:[100,95,90,85,75,105]
+};
+const values=profiles[profile];
+names.forEach(([name,id],index)=>{
+document.getElementById("range_"+id).value=values[index];
+updateValue(id,values[index]);
+});
+document.getElementById("profileResult").textContent="Perfil aplicado! Você pode ajustar os valores manualmente.";
+}
+
 function generate(){
 const device=document.getElementById("device").value;
 const ranges={
-basic:[75,110],
-mid:[80,110],
-power:[85,110],
-tablet:[65,105],
-random:[60,110]
+basic:[75,100],mid:[80,105],power:[85,110],
+tablet:[65,105],random:[60,110]
 };
 const range=ranges[device];
-const randomValue=()=>Math.floor(Math.random()*(range[1]-range[0]+1))+range[0];
-const values=[
-["Geral",randomValue()],
-["Ponto vermelho",randomValue()],
-["Mira 4x",randomValue()],
-["Mira 2x",randomValue()],
-["Vertical",randomValue()]
-];
+const value=()=>Math.floor(Math.random()*(range[1]-range[0]+1))+range[0];
+const values=[["Geral",value()],["Ponto vermelho",value()],["Mira 4x",value()],["Mira 2x",value()],["Vertical",value()]];
 document.getElementById("results").innerHTML=values.map(item=>
 `<div class="sensi"><span>${item[0]}</span><strong>${item[1]}</strong></div>`
 ).join("");
@@ -265,68 +236,41 @@ const input=document.getElementById("question");
 const original=input.value.trim();
 const text=original.toLowerCase();
 if(!text)return;
-
 const chat=document.getElementById("chat");
 chat.innerHTML+=`<div class="msg">Você: ${escapeHTML(original)}</div>`;
-
 let answer="Não entendi. Pergunte sobre sensi, gerador, avaliação ou site.";
-
 if(text==="slsensifull"){
 document.getElementById("tudPanel").style.display="block";
+createControls();
 answer="🔥 Acesso reconhecido! TUD FULL desbloqueado!";
 }
-else if(text.includes("sensi")||text.includes("sensibilidade"))
-answer="O gerador cria valores para você testar e ajustar.";
-else if(text.includes("gerar")||text.includes("gerador"))
-answer="Clique em GERAR SENSI para criar uma configuração.";
-else if(text.includes("estrela")||text.includes("avali"))
-answer="Avalie o site clicando nas estrelas.";
-else if(text.includes("oi")||text.includes("olá")||text.includes("ola"))
-answer="Olá! Bem-vindo ao SL SENSI!";
-else if(text.includes("gratuito"))
-answer="O gerador é gratuito!";
-
+else if(text.includes("sensi")||text.includes("sensibilidade"))answer="O TUD FULL permite ajustar seis valores entre 0 e 110.";
+else if(text.includes("gerar"))answer="Clique em GERAR SENSI para criar uma configuração.";
+else if(text.includes("oi")||text.includes("olá")||text.includes("ola"))answer="Olá! Bem-vindo ao SL SENSI!";
+else if(text.includes("gratuito"))answer="O gerador é gratuito!";
 chat.innerHTML+=`<div class="msg bot">SL BOT: ${answer}</div>`;
 chat.scrollTop=chat.scrollHeight;
 input.value="";
 }
 
 function escapeHTML(str){
-return str.replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[c]);
-}
-
-function toggleTheme(){
-document.body.classList.toggle(
-"light",
-!document.getElementById("darkMode").checked
-);
-localStorage.setItem(
-"sl_theme",
-document.getElementById("darkMode").checked?"dark":"light"
-);
-}
-
-function applyProfile(){
-const profile=document.getElementById("profile").value;
-const profiles={
-balanced:"Perfil equilibrado selecionado.",
-precision:"Perfil de precisão selecionado.",
-fast:"Perfil de resposta rápida selecionado."
-};
-document.getElementById("profileResult").textContent=profiles[profile];
+return str.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
 function closeTud(){
 document.getElementById("tudPanel").style.display="none";
 }
 
+function toggleTheme(){
+const dark=document.getElementById("darkMode").checked;
+document.body.classList.toggle("light",!dark);
+localStorage.setItem("sl_theme",dark?"dark":"light");
+}
+
 function rate(value){
 localStorage.setItem("sl_rating",value);
 updateStars(value);
-document.getElementById("ratingText").innerText=
-"Você avaliou o SL SENSI com "+value+" estrela(s)!";
+document.getElementById("ratingText").textContent="Você avaliou o SL SENSI com "+value+" estrela(s)!";
 }
 
 function updateStars(value){
@@ -335,11 +279,10 @@ star.classList.toggle("active",index<value);
 });
 }
 
-const saved=localStorage.getItem("sl_rating");
-if(saved){
-updateStars(Number(saved));
-document.getElementById("ratingText").innerText=
-"Sua avaliação salva: "+saved+" estrela(s).";
+const savedRating=localStorage.getItem("sl_rating");
+if(savedRating){
+updateStars(Number(savedRating));
+document.getElementById("ratingText").textContent="Sua avaliação salva: "+savedRating+" estrela(s).";
 }
 
 const theme=localStorage.getItem("sl_theme");
