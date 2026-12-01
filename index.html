@@ -3,40 +3,131 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SL SENSI</title>
 <style>
+:root{
+--bg:#080808;
+--card:#151515;
+--text:#fff;
+--muted:#aaa;
+--input:#222;
+--border:#303030;
+--red:#e00000;
+}
+body.light{
+--bg:#f2f2f2;
+--card:#fff;
+--text:#151515;
+--muted:#666;
+--input:#e9e9e9;
+--border:#ddd;
+--red:#c90000;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#080808;color:white}
-header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#170000,#080808);border-bottom:2px solid red}
-header h1{color:red;font-size:40px;margin:0;text-shadow:0 0 15px red}
-header p{color:#aaa}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+transition:.25s;
+}
+header{
+text-align:center;
+padding:35px 15px;
+background:linear-gradient(135deg,#260000,var(--bg));
+border-bottom:2px solid red;
+}
+header h1{
+color:red;
+font-size:40px;
+margin:0;
+text-shadow:0 0 15px red;
+}
+header p{color:var(--muted)}
 .container{max-width:850px;margin:auto;padding:20px}
-.card{background:#151515;border:1px solid #303030;border-radius:12px;padding:20px;margin-bottom:20px}
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
+padding:20px;
+margin-bottom:20px;
+}
 h2{color:#ff3030}
-select,button{width:100%;padding:13px;margin-top:10px;border-radius:8px;border:none;font-size:16px}
-select{background:#222;color:white}
-button{background:#e00000;color:white;font-weight:bold;cursor:pointer}
-button:hover{background:#ff3030}
-input{font-size:16px}
-.sensi{display:flex;justify-content:space-between;padding:13px;background:#222;margin:8px 0;border-radius:8px}
+select,input,button{
+width:100%;
+padding:13px;
+margin-top:10px;
+border-radius:8px;
+font-size:16px;
+}
+select,input{
+background:var(--input);
+color:var(--text);
+border:1px solid var(--border);
+}
+button{
+background:var(--red);
+color:white;
+border:0;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{filter:brightness(1.2)}
+.sensi{
+display:flex;
+justify-content:space-between;
+padding:13px;
+background:var(--input);
+margin:8px 0;
+border-radius:8px;
+}
 .sensi strong{color:#ff3636}
-#chat{height:220px;overflow:auto;background:#090909;padding:12px;border-radius:8px;margin-bottom:10px}
+#chat{
+height:220px;
+overflow:auto;
+background:var(--bg);
+padding:12px;
+border-radius:8px;
+margin-bottom:10px;
+}
 .msg{margin:10px 0;overflow-wrap:anywhere}
 .bot{color:#ff4545}
-.stars{font-size:38px;cursor:pointer;color:#555;text-align:center}
-.stars span:hover,.stars span.active{color:gold}
-#ratingText{text-align:center;color:#aaa}
-footer{text-align:center;padding:25px;color:#666}
-
-/* TUD FULL */
-#tudPanel{display:none;border:1px solid #ff2020;background:linear-gradient(145deg,#170000,#090909);box-shadow:0 0 20px #700000;border-radius:15px;padding:20px;margin-bottom:20px}
-#tudPanel h2{text-align:center;font-size:30px;text-shadow:0 0 12px red}
-.tud-tag{text-align:center;color:#ff4545;font-size:11px;letter-spacing:4px}
-.tud-option{display:flex;align-items:center;justify-content:space-between;background:#1c1c1c;padding:15px;border-radius:9px;margin:10px 0}
-.tud-option input{width:20px;height:20px;accent-color:red}
-.tud-status{text-align:center;color:#aaa;font-size:12px}
-.close-btn{background:#333}
+.stars{
+font-size:38px;
+cursor:pointer;
+color:#555;
+text-align:center;
+}
+.stars span.active,.stars span:hover{color:gold}
+#ratingText{text-align:center;color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted)}
+#tudPanel{
+display:none;
+border:1px solid red;
+background:var(--card);
+box-shadow:0 0 18px #700000;
+border-radius:15px;
+padding:20px;
+margin-bottom:20px;
+}
+.tud-title{text-align:center;font-size:30px;color:red}
+.tud-option{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:var(--input);
+padding:13px;
+border-radius:9px;
+margin:10px 0;
+}
+.tud-option input{
+width:20px;
+height:20px;
+accent-color:red;
+}
+.small{font-size:12px;color:var(--muted);text-align:center}
+.close{background:#444}
 </style>
 </head>
 <body>
@@ -59,37 +150,50 @@ footer{text-align:center;padding:25px;color:#666}
 <option value="random">Aleatório</option>
 </select>
 <button onclick="generate()">GERAR SENSI</button>
-<div id="results" style="margin-top:15px"></div>
+<div id="results"></div>
 </section>
 
-<!-- PAINEL SECRETO -->
 <section id="tudPanel">
-<div class="tud-tag">SL SENSI • SECRET ACCESS</div>
-<h2>🔥 TUD FULL</h2>
-<p style="text-align:center;color:#aaa">Painel de configurações personalizadas</p>
-
-<div class="tud-option">
-<span>Interface personalizada</span>
-<input type="checkbox" checked>
-</div>
-
-<div class="tud-option">
-<span>Animações do painel</span>
-<input type="checkbox" checked>
-</div>
+<p class="small">SL SENSI • SECRET ACCESS</p>
+<h2 class="tud-title">🔥 TUD FULL</h2>
+<p class="small">PAINEL DE CONFIGURAÇÕES PERSONALIZADAS</p>
 
 <div class="tud-option">
 <span>Modo escuro</span>
-<input type="checkbox" checked>
+<input type="checkbox" id="darkMode" checked onchange="toggleTheme()">
 </div>
 
 <div class="tud-option">
-<span>Exibir informações extras</span>
-<input type="checkbox">
+<span>Animações da interface</span>
+<input type="checkbox" checked>
 </div>
 
-<p class="tud-status">PAINEL DEMONSTRATIVO • CONFIGURAÇÕES VISUAIS</p>
-<button class="close-btn" onclick="closeTud()">FECHAR PAINEL</button>
+<h3>🎯 Perfis de sensibilidade</h3>
+<select id="profile">
+<option value="balanced">Equilibrado</option>
+<option value="precision">Precisão</option>
+<option value="fast">Resposta rápida</option>
+</select>
+
+<button onclick="applyProfile()">APLICAR PERFIL</button>
+<div id="profileResult" class="small"></div>
+
+<h3>🎮 Personalização de HUD</h3>
+<div class="tud-option">
+<span>Mostrar informações extras</span>
+<input type="checkbox" id="extraInfo" checked>
+</div>
+
+<div class="tud-option">
+<span>Mira personalizada</span>
+<input type="checkbox" id="customAim">
+</div>
+
+<p class="small">
+Configurações demonstrativas. Não alteram diretamente o jogo.
+</p>
+
+<button class="close" onclick="closeTud()">FECHAR PAINEL</button>
 </section>
 
 <section class="card">
@@ -97,7 +201,7 @@ footer{text-align:center;padding:25px;color:#666}
 <div id="chat">
 <div class="msg bot">SL BOT: Olá! Pergunte sobre o site ou sobre a sensibilidade.</div>
 </div>
-<input id="question" placeholder="Digite sua pergunta..." style="width:100%;padding:12px;background:#222;color:white;border:0;border-radius:8px">
+<input id="question" placeholder="Digite sua pergunta...">
 <button onclick="ask()">ENVIAR</button>
 </section>
 
@@ -117,69 +221,69 @@ footer{text-align:center;padding:25px;color:#666}
 <section class="card">
 <h2>❓ Perguntas frequentes</h2>
 <p><strong>O que é o SL SENSI?</strong><br>Um gerador de configurações de sensibilidade.</p>
-<p><strong>As sensibilidades são garantidas?</strong><br>Não. São sugestões aleatórias que você pode testar e ajustar.</p>
-<p><strong>O site é gratuito?</strong><br>Sim, o gerador pode ser utilizado gratuitamente.</p>
-<p><strong>Preciso baixar algo?</strong><br>Não. O site funciona no navegador.</p>
+<p><strong>As sensibilidades são garantidas?</strong><br>Não. São sugestões que você pode testar e ajustar.</p>
+<p><strong>O site é gratuito?</strong><br>Sim!</p>
+<p><strong>Preciso baixar algo?</strong><br>Não. Funciona no navegador.</p>
+</section>
+
+<section class="card">
+<h2>👥 Estatísticas</h2>
+<p>Total de visitantes: <strong>Aguardando conexão com contador online</strong></p>
+<p class="small">O contador real será conectado a um serviço compartilhado em uma atualização futura.</p>
 </section>
 
 </div>
 
-<footer>SL SENSI • 2026</footer>
+<footer>SL SENSI • 2026 • V2.0</footer>
 
 <script>
 function generate(){
-let device=document.getElementById("device").value;
-let ranges={
+const device=document.getElementById("device").value;
+const ranges={
 basic:[75,110],
 mid:[80,110],
 power:[85,110],
 tablet:[65,105],
 random:[60,110]
 };
-let range=ranges[device];
-function randomValue(){
-return Math.floor(Math.random()*(range[1]-range[0]+1))+range[0];
-}
-let values=[
+const range=ranges[device];
+const randomValue=()=>Math.floor(Math.random()*(range[1]-range[0]+1))+range[0];
+const values=[
 ["Geral",randomValue()],
 ["Ponto vermelho",randomValue()],
 ["Mira 4x",randomValue()],
 ["Mira 2x",randomValue()],
 ["Vertical",randomValue()]
 ];
-let html="";
-values.forEach(item=>{
-html+=`<div class="sensi"><span>${item[0]}</span><strong>${item[1]}</strong></div>`;
-});
-document.getElementById("results").innerHTML=html;
+document.getElementById("results").innerHTML=values.map(item=>
+`<div class="sensi"><span>${item[0]}</span><strong>${item[1]}</strong></div>`
+).join("");
 }
 
 function ask(){
-let input=document.getElementById("question");
-let original=input.value.trim();
-let text=original.toLowerCase();
+const input=document.getElementById("question");
+const original=input.value.trim();
+const text=original.toLowerCase();
 if(!text)return;
 
-let chat=document.getElementById("chat");
+const chat=document.getElementById("chat");
 chat.innerHTML+=`<div class="msg">Você: ${escapeHTML(original)}</div>`;
 
 let answer="Não entendi. Pergunte sobre sensi, gerador, avaliação ou site.";
 
 if(text==="slsensifull"){
 document.getElementById("tudPanel").style.display="block";
-answer="🔥 Acesso reconhecido! O TUD FULL foi desbloqueado.";
+answer="🔥 Acesso reconhecido! TUD FULL desbloqueado!";
 }
 else if(text.includes("sensi")||text.includes("sensibilidade"))
-answer="O gerador cria cinco valores para você testar e ajustar.";
+answer="O gerador cria valores para você testar e ajustar.";
 else if(text.includes("gerar")||text.includes("gerador"))
-answer="Clique no botão GERAR SENSI para criar uma configuração.";
+answer="Clique em GERAR SENSI para criar uma configuração.";
 else if(text.includes("estrela")||text.includes("avali"))
-answer="Você pode avaliar o site clicando nas estrelas de 1 a 5.";
-else if(text.includes("dono")||text.includes("criador"))
-answer="Este site é o SL SENSI.";
-else if(text.includes("oi")||text.includes("ola")||text.includes("olá"))
-answer="Olá! Seja bem-vindo ao SL SENSI!";
-else if(text.includes("gratuito")||text.includes("gratis"))
+answer="Avalie o site clicando nas estrelas.";
+else if(text.includes("oi")||text.includes("olá")||text.includes("ola"))
+answer="Olá! Bem-vindo ao SL SENSI!";
+else if(text.includes("gratuito"))
 answer="O gerador é gratuito!";
 
 chat.innerHTML+=`<div class="msg bot">SL BOT: ${answer}</div>`;
@@ -187,20 +291,42 @@ chat.scrollTop=chat.scrollHeight;
 input.value="";
 }
 
-function closeTud(){
-document.getElementById("tudPanel").style.display="none";
+function escapeHTML(str){
+return str.replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
 }
 
-function escapeHTML(str){
-return str.replace(/[&<>"']/g,function(c){
-return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-});
+function toggleTheme(){
+document.body.classList.toggle(
+"light",
+!document.getElementById("darkMode").checked
+);
+localStorage.setItem(
+"sl_theme",
+document.getElementById("darkMode").checked?"dark":"light"
+);
+}
+
+function applyProfile(){
+const profile=document.getElementById("profile").value;
+const profiles={
+balanced:"Perfil equilibrado selecionado.",
+precision:"Perfil de precisão selecionado.",
+fast:"Perfil de resposta rápida selecionado."
+};
+document.getElementById("profileResult").textContent=profiles[profile];
+}
+
+function closeTud(){
+document.getElementById("tudPanel").style.display="none";
 }
 
 function rate(value){
 localStorage.setItem("sl_rating",value);
 updateStars(value);
-document.getElementById("ratingText").innerText="Você avaliou o SL SENSI com "+value+" estrela(s)!";
+document.getElementById("ratingText").innerText=
+"Você avaliou o SL SENSI com "+value+" estrela(s)!";
 }
 
 function updateStars(value){
@@ -209,10 +335,17 @@ star.classList.toggle("active",index<value);
 });
 }
 
-let saved=localStorage.getItem("sl_rating");
+const saved=localStorage.getItem("sl_rating");
 if(saved){
 updateStars(Number(saved));
-document.getElementById("ratingText").innerText="Sua avaliação salva: "+saved+" estrela(s).";
+document.getElementById("ratingText").innerText=
+"Sua avaliação salva: "+saved+" estrela(s).";
+}
+
+const theme=localStorage.getItem("sl_theme");
+if(theme==="light"){
+document.body.classList.add("light");
+document.getElementById("darkMode").checked=false;
 }
 </script>
 </body>
